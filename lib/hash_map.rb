@@ -46,4 +46,11 @@ class HashMap
     @buckets[index].key = key
     @buckets[index].value = value
   end
+
+  def get(key)
+    index = hash(key) % capacity
+    return nil if buckets[index].nil?
+
+    buckets[index].value
+  end
 end
