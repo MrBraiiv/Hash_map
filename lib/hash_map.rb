@@ -1,4 +1,5 @@
 require "pry-byebug"
+require_relative "bucket"
 class HashMap
   attr_accessor :load_factor, :capacity, :current_capacity, :buckets
 
@@ -6,7 +7,13 @@ class HashMap
     @load_factor = 0.75
     @capacity = 16
     @current_capacity = 0
-    @buckets = Array.new(capacity)
+    @buckets = empty_buckets
+  end
+
+  def empty_buckets
+    buckets = []
+    capacity.times { buckets << Bucket.new }
+    buckets
   end
 
   def hash(key)
@@ -21,13 +28,12 @@ class HashMap
 
   def increase_capacity?
     if current_capacity >= capacity * load_factor
-      binding.pry
       @capacity *= 2
-      new_buckets = Array.new(capacity)
-      buckets.each_with_index do |value, index|
-        hash_code = index * capacity / 2
-        bucket_num = hash_code % capacity
-        new_buckets[bucket_num] = value
+      new_buckets = empty_buckets
+      buckets.each do |bucket|
+        next if bucket.key.nil?
+        index = hash(bucket.key) % capacity
+        new_buckets[index] = bucket
       end
      @buckets = new_buckets
     end
@@ -36,7 +42,8 @@ class HashMap
   def set(key, value)
     @current_capacity += 1
     increase_capacity?
-    bucket_num = hash(key) % capacity
-    @buckets[bucket_num] = value
+    index = hash(key) % capacity
+    @buckets[index].key = key
+    @buckets[index].value = value
   end
 end

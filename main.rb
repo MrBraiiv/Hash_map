@@ -12,6 +12,4 @@ hash.set("h", 1)
 hash.set("i", 1)
 hash.set("j", 1)
 hash.set("k", 1)
-binding.irb
 hash.set("l", 1)
-binding.irb
