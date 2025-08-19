@@ -43,17 +43,9 @@ class HashMap
   def increase_capacity?
     if current_capacity >= capacity * load_factor
       @capacity = (capacity * 2) + 1
-      binding.pry
       @capacity += 2 until capacity.prime?
       replace_buckets
     end
-  end
-
-  def set(key, value)
-    @current_capacity += 1
-    increase_capacity?
-    @buckets[index_of(key)].key = key
-    @buckets[index_of(key)].value = value
   end
 
   def get(key)
@@ -70,11 +62,59 @@ class HashMap
     end
   end
 
+  def set(key, value)
+    @current_capacity += 1 unless has?(key)
+    increase_capacity?
+    @buckets[index_of(key)].key = key
+    @buckets[index_of(key)].value = value
+  end
+
   def remove(key)
     return nil unless has?(key)
 
+    @current_capacity -= 1
     deleted_value = buckets[index_of(key)].value
     @buckets[index_of(key)] = Bucket.new
     deleted_value
+  end
+
+  def length
+    current_capacity
+  end
+
+  def clear
+    @capacity = 17
+    @current_capacity = 0
+    @buckets = empty_buckets
+  end
+
+  def keys
+    keys = []
+    buckets.each do |bucket|
+      next if bucket.key.nil?
+
+      keys << bucket.key
+    end
+    keys
+  end
+
+  def values
+    values = []
+    buckets.each do |bucket|
+      next if bucket.key.nil?
+
+      values << bucket.value
+    end
+    values
+  end
+
+  def entries
+    pairs = []
+    buckets.each do |bucket|
+      next if bucket.key.nil?
+
+      pairs << [bucket.key, bucket.value]
+    end
+    pairs
   end
 end
