@@ -1,16 +1,17 @@
 require_relative "lib/hash_map"
 
-hash = HashMap.new
-hash.set("a", 1)
-hash.set("b", 1)
-hash.set("c", 1)
-hash.set("d", 1)
-hash.set("e", 1)
-hash.set("f", 1)
-hash.set("g", 1)
-hash.set("h", 1)
-hash.set("i", 1)
-hash.set("j", 1)
-hash.set("k", 1)
-hash.set("l", 1)
+test = HashMap.new
+test.set("apple", "red")
+test.set("banana", "yellow")
+test.set("carrot", "orange")
+test.set("dog", "brown")
+test.set("elephant", "gray")
+test.set("frog", "green")
+test.set("grape", "purple")
+test.set("hat", "black")
+test.set("ice cream", "white")
+test.set("jacket", "blue")
+test.set("kite", "pink")
+test.set("lion", "golden")
+
 binding.irb
