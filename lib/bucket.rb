@@ -1,3 +1,4 @@
+require_relative "linked_list"
 class Bucket
   attr_accessor :key, :value
 
