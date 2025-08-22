@@ -1,9 +1,5 @@
 require_relative "lib/hash_map"
 
-list = LinkedList.new
-list.append("red", "one")
-list.append("blue", "two")
-binding.irb
 test = HashMap.new
 test.set("apple", "red")
 test.set("banana", "yellow")
@@ -17,5 +13,12 @@ test.set("ice cream", "white")
 test.set("jacket", "blue")
 test.set("kite", "pink")
 test.set("lion", "golden")
-
-binding.irb
+puts test.length
+puts test.capacity
+test.set("Hello", "Neighbor")
+puts test.length
+puts test.capacity
+puts test.has?("Hello")
+puts test.get("hat")
+test.remove("Hello")
+puts test.has?("Hello")

@@ -34,14 +34,14 @@ class HashMap
   def replace_buckets
     new_buckets = empty_buckets
     buckets.each do |bucket|
-      next if bucket.key.nil?
-      new_buckets[index_of(bucket.key)] = bucket
+      next if bucket.keys.empty?
+      new_buckets[index_of(bucket.keys.first)] = bucket
     end
     @buckets = new_buckets
   end
 
   def increase_capacity?
-    if current_capacity >= capacity * load_factor
+    if current_capacity > capacity * load_factor
       @capacity = (capacity * 2) + 1
       @capacity += 2 until capacity.prime?
       replace_buckets
@@ -49,32 +49,26 @@ class HashMap
   end
 
   def get(key)
-    return nil if buckets[index_of(key)].key.nil?
-
-    buckets[index_of(key)].value
+    return nil unless buckets[index_of(key)].key_exist?(key)
+    buckets[index_of(key)].value_of(key)
   end
 
   def has?(key)
-    if buckets[index_of(key)].key.nil?
-      false
-    else
-      true
-    end
+    buckets[index_of(key)].key_exist?(key)
   end
 
   def set(key, value)
     @current_capacity += 1 unless has?(key)
     increase_capacity?
-    @buckets[index_of(key)].key = key
-    @buckets[index_of(key)].value = value
+    @buckets[index_of(key)].append(key, value)
   end
 
   def remove(key)
     return nil unless has?(key)
 
     @current_capacity -= 1
-    deleted_value = buckets[index_of(key)].value
-    @buckets[index_of(key)] = Bucket.new
+    deleted_value = buckets[index_of(key)].value_of(key)
+    @buckets[index_of(key)].remove_key(key)
     deleted_value
   end
 
@@ -91,9 +85,9 @@ class HashMap
   def keys
     keys = []
     buckets.each do |bucket|
-      next if bucket.key.nil?
+      next if bucket.keys.empty?
 
-      keys << bucket.key
+      keys += bucket.keys
     end
     keys
   end
@@ -101,9 +95,9 @@ class HashMap
   def values
     values = []
     buckets.each do |bucket|
-      next if bucket.key.nil?
+      next if bucket.keys.empty?
 
-      values << bucket.value
+      values += bucket.values
     end
     values
   end
@@ -111,9 +105,9 @@ class HashMap
   def entries
     pairs = []
     buckets.each do |bucket|
-      next if bucket.key.nil?
+      next if bucket.keys.empty?
 
-      pairs << [bucket.key, bucket.value]
+      pairs += bucket.pairs
     end
     pairs
   end

@@ -35,9 +35,9 @@ class Bucket
   end
 
   def value_of(key)
-    return nil if key_exist?(key)
+    return nil unless key_exist?(key)
     entry = head
-    entry = entry.next_entry until entry.nil?
+    entry = entry.next_entry until entry.key == key
     entry.value
   end
 
@@ -72,7 +72,7 @@ class Bucket
   end
 
   def remove_key(key)
-    if head.nil? || (head.next_entry.nil? && key_exit?(key))
+    if head.nil? || (head.next_entry.nil? && key_exist?(key))
       @head = nil
     else
       before_entry = head
